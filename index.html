@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayLux — Premium Room Booking</title>
+  <meta name="description" content="Book your perfect room with StayLux. Discover luxury accommodations, seamless booking, and unforgettable experiences." />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a96e;
+      --gold-light: #e8c98a;
+      --dark: #0d0d12;
+      --dark-2: #13131c;
+      --dark-3: #1a1a28;
+      --dark-4: #22223a;
+      --text: #e8e8f0;
+      --text-muted: #8888aa;
+      --accent: #7c6cf8;
+      --accent-2: #a78bfa;
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(13,13,18,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: padding 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--text); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      border: none; cursor: pointer;
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,110,0.35); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 60px 60px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(124,108,248,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(201,169,110,0.12) 0%, transparent 60%),
+        linear-gradient(160deg, #0d0d12 0%, #12121e 50%, #0a0a10 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 720px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.12;
+      margin-bottom: 22px;
+      letter-spacing: -0.5px;
+    }
+    h1 em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 44px;
+    }
+
+    /* BOOKING CARD */
+    .booking-card {
+      position: relative; z-index: 2;
+      background: rgba(26,26,40,0.85);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 880px;
+      margin: 0 auto;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    }
+    .booking-card-title {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .booking-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-group label {
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .field-group input, .field-group select {
+      background: var(--dark-4);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field-group input:focus, .field-group select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
+    }
+    .field-group input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.6);
+      cursor: pointer;
+    }
+    .search-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      border: none; cursor: pointer;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700; font-size: 0.95rem;
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .search-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,169,110,0.35); }
+    .search-btn svg { width: 18px; height: 18px; }
+
+    /* STATS */
+    .stats-row {
+      display: flex; justify-content: center; gap: 60px;
+      padding: 50px 60px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--gold);
+      font-weight: 600;
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; letter-spacing: 0.5px; }
+
+    /* ROOMS SECTION */
+    .section {
+      padding: 90px 60px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 14px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .section-sub { color: var(--text-muted); font-size: 1rem; max-width: 440px; margin: 0 auto; line-height: 1.7; }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .room-card {
+      background: var(--dark-3);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .room-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      border-color: rgba(201,169,110,0.25);
+    }
+    .room-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .room-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(13,13,18,0.7) 100%);
+    }
+    .room-img-placeholder {
+      width: 100%; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .room-badge {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+    .room-body { padding: 22px; }
+    .room-type { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+    .room-name { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
+    .room-desc { font-size: 0.87rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px; }
+    .room-amenities { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .amenity {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.75rem; color: var(--text-muted);
+      background: var(--dark-4);
+      padding: 4px 10px; border-radius: 6px;
+    }
+    .room-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 18px;
+    }
+    .room-price .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--gold); font-weight: 600;
+    }
+    .room-price .per { font-size: 0.78rem; color: var(--text-muted); }
+    .book-btn {
+      background: var(--dark-4);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .book-btn:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-color: var(--gold);
+      color: var(--dark);
+    }
+
+    /* FEATURES */
+    .features-section {
+      padding: 90px 60px;
+      background: var(--dark-2);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .features-inner { max-width: 1280px; margin: 0 auto; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--dark-3);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-6px); border-color: rgba(201,169,110,0.2); }
+    .feature-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, rgba(201,169,110,0.15), rgba(201,169,110,0.05));
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 1.5rem;
+    }
+    .feature-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* TESTIMONIALS */
+    .testimonials { padding: 90px 60px; max-width: 1280px; margin: 0 auto; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--dark-3);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 28px;
+      transition: border-color 0.3s;
+    }
+    .testimonial-card:hover { border-color: rgba(201,169,110,0.2); }
+    .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 16px; }
+    .testimonial-text { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 22px; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem; color: white; flex-shrink: 0;
+    }
+    .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+    .reviewer-loc { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* CTA */
+    .cta-section {
+      margin: 0 60px 90px;
+      background: linear-gradient(135deg, var(--dark-4) 0%, rgba(124,108,248,0.15) 50%, rgba(201,169,110,0.1) 100%);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 80px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-section h2 { margin-bottom: 16px; }
+    .cta-section p { color: var(--text-muted); margin-bottom: 36px; font-size: 1rem; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      border: none; cursor: pointer;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(201,169,110,0.35); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600; font-size: 1rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark-2);
+      border-top: 1px solid var(--glass-border);
+      padding: 50px 60px 30px;
+    }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 40px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .footer-desc { font-size: 0.87rem; color: var(--text-muted); line-height: 1.7; }
+    .footer-col h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1280px; margin: 0 auto;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--dark-3);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 480px; width: 100%;
+      transform: translateY(24px);
+      transition: transform 0.3s;
+      position: relative;
+    }
+    .modal-overlay.active .modal { transform: translateY(0); }
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; margin-bottom: 8px;
+    }
+    .modal-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 28px; }
+    .modal-field { margin-bottom: 18px; }
+    .modal-field label { display: block; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+    .modal-field input {
+      width: 100%;
+      background: var(--dark-4);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .modal-field input:focus { border-color: var(--gold); }
+    .modal-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal-confirm {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      border: none; cursor: pointer;
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      margin-top: 8px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .modal-confirm:hover { opacity: 0.9; transform: translateY(-1px); }
+    .modal-close {
+      position: absolute; top: 16px; right: 20px;
+      background: none; border: none; color: var(--text-muted);
+      font-size: 1.4rem; cursor: pointer; line-height: 1;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--text); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 24px 60px; }
+      .booking-fields { grid-template-columns: 1fr 1fr; }
+      .stats-row { gap: 30px; padding: 40px 24px; flex-wrap: wrap; }
+      .section { padding: 60px 24px; }
+      .features-section { padding: 60px 24px; }
+      .rooms-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials { padding: 60px 24px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .cta-section { margin: 0 24px 60px; padding: 50px 24px; }
+      footer { padding: 40px 24px 20px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .booking-fields { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">Stay<span>Lux</span></div>
+    <ul class="nav-links">
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#features">Amenities</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-btn" onclick="openModal('Suite')">Book Now</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div style="position:relative;z-index:2;width:100%;max-width:1000px;margin:0 auto;">
+      <div class="hero-content" style="margin:0 auto 48px;">
+        <div class="hero-badge">✦ Premium Stays Since 2012</div>
+        <h1>Experience <em>Luxury</em><br/>Like Never Before</h1>
+        <p class="hero-sub">Discover handpicked rooms and suites crafted for comfort, elegance, and unforgettable moments.</p>
+      </div>
+      <!-- Booking Card -->
+      <div class="booking-card">
+        <div class="booking-card-title">✦ Find Your Perfect Room</div>
+        <div class="booking-fields">
+          <div class="field-group">
+            <label>Check-In</label>
+            <input type="date" id="checkin" />
+          </div>
+          <div class="field-group">
+            <label>Check-Out</label>
+            <input type="date" id="checkout" />
+          </div>
+          <div class="field-group">
+            <label>Room Type</label>
+            <select id="roomtype">
+              <option value="">Any Type</option>
+              <option>Standard Room</option>
+              <option>Deluxe Room</option>
+              <option>Executive Suite</option>
+              <option>Penthouse</option>
+            </select>
+          </div>
+          <button class="search-btn" onclick="handleSearch()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Luxury Rooms</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Guest Satisfaction</div></div>
+    <div class="stat"><div class="stat-num">14k+</div><div class="stat-label">Happy Guests</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Years of Excellence</div></div>
+  </div>
+
+  <!-- ROOMS -->
+  <section class="section" id="rooms">
+    <div class="section-header">
+      <div class="section-tag">✦ Our Collection</div>
+      <h2>Rooms &amp; Suites</h2>
+      <p class="section-sub">From cozy deluxe rooms to expansive penthouses — every space tells a story.</p>
+    </div>
+    <div class="rooms-grid">
+      <!-- Card 1 -->
+      <div class="room-card" onclick="openModal('Deluxe King Room')">
+        <div class="room-img-wrap">
+          <div class="room-badge">Most Popular</div>
+          <div class="room-img-placeholder" style="background:linear-gradient(135deg,#1a1035 0%,#2d1b4e 40%,#1a2850 100%);">🛏️</div>
+        </div>
+        <div class="room-body">
+          <div class="room-type">Deluxe</div>
+          <div class="room-name">King Deluxe Room</div>
+          <div class="room-desc">Spacious room with panoramic city views, premium king bed, and designer interiors.</div>
+          <div class="room-amenities">
+            <span class="amenity">🌐 Free WiFi</span>
+            <span class="amenity">📺 Smart TV</span>
+            <span class="amenity">☕ Minibar</span>
+            <span class="amenity">❄️ AC</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="amount">$280</span><span class="per"> /night</span></div>
+            <button class="book-btn">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="room-card" onclick="openModal('Executive Suite')">
+        <div class="room-img-wrap">
+          <div class="room-badge">Best Value</div>
+          <div class="room-img-placeholder" style="background:linear-gradient(135deg,#1a2820 0%,#2d4a1e 40%,#1a3038 100%);">🏙️</div>
+        </div>
+        <div class="room-body">
+          <div class="room-type">Suite</div>
+          <div class="room-name">Executive Suite</div>
+          <div class="room-desc">A full suite experience with a private lounge, marble bath, and curated décor.</div>
+          <div class="room-amenities">
+            <span class="amenity">🌐 Free WiFi</span>
+            <span class="amenity">🛁 Jacuzzi</span>
+            <span class="amenity">🍾 Welcome Kit</span>
+            <span class="amenity">🏋️ Gym</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="amount">$480</span><span class="per"> /night</span></div>
+            <button class="book-btn">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="room-card" onclick="openModal('Sky Penthouse')">
+        <div class="room-img-wrap">
+          <div class="room-badge">Exclusive</div>
+          <div class="room-img-placeholder" style="background:linear-gradient(135deg,#2a1a10 0%,#4a2e10 40%,#2a2015 100%);">🏛️</div>
+        </div>
+        <div class="room-body">
+          <div class="room-type">Penthouse</div>
+          <div class="room-name">Sky Penthouse</div>
+          <div class="room-desc">The pinnacle of luxury. Private rooftop terrace, butler service, and breathtaking views.</div>
+          <div class="room-amenities">
+            <span class="amenity">🌐 Fiber WiFi</span>
+            <span class="amenity">🫧 Private Pool</span>
+            <span class="amenity">🧖 Spa Access</span>
+            <span class="amenity">🍽️ Chef</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="amount">$1,200</span><span class="per"> /night</span></div>
+            <button class="book-btn">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="features-inner">
+      <div class="section-header">
+        <div class="section-tag">✦ Why StayLux</div>
+        <h2>World-Class Amenities</h2>
+        <p class="section-sub">Every detail is designed to elevate your experience.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏊</div>
+          <div class="feature-title">Infinity Pool</div>
+          <div class="feature-desc">Rooftop infinity pool with panoramic city views, open 24/7 for guests.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🍽️</div>
+          <div class="feature-title">Fine Dining</div>
+          <div class="feature-desc">Award-winning restaurant featuring seasonal menus by Michelin-starred chefs.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧖</div>
+          <div class="feature-title">Luxury Spa</div>
+          <div class="feature-desc">Revitalise with exclusive treatments, steam rooms, and holistic wellness therapies.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚗</div>
+          <div class="feature-title">Valet &amp; Transfer</div>
+          <div class="feature-desc">Complimentary airport transfers and 24-hour valet parking for all guests.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="reviews">
+    <div class="section-header">
+      <div class="section-tag">✦ Guest Stories</div>
+      <h2>What Our Guests Say</h2>
+      <p class="section-sub">Real experiences from real guests who loved their stay.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Absolutely breathtaking. The penthouse was beyond our wildest expectations — every detail was perfect, from the welcome champagne to the sunrise view."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">SJ</div>
+          <div>
+            <div class="reviewer-name">Sophia Jensen</div>
+            <div class="reviewer-loc">New York, USA</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The executive suite was incredible. The marble bathroom, the butler service, and the gourmet breakfast made this the best trip of my life."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">MK</div>
+          <div>
+            <div class="reviewer-name">Marcus Klein</div>
+            <div class="reviewer-loc">Berlin, Germany</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I've stayed in many luxury hotels, but StayLux redefines what hospitality means. The staff anticipated every need before I even had to ask."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">AW</div>
+          <div>
+            <div class="reviewer-name">Aisha Williams</div>
+            <div class="reviewer-loc">London, UK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div style="position:relative;z-index:1;">
+      <div class="section-tag">✦ Limited Availability</div>
+      <h2>Ready to Experience <em style="font-family:'Playfair Display',serif;font-style:italic;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Luxury?</em></h2>
+      <p>Reserve your room today and enjoy exclusive early-bird rates and complimentary upgrades.</p>
+      <div class="cta-btns">
+        <button class="btn-primary" onclick="openModal('Suite')">Book Your Stay</button>
+        <button class="btn-secondary" onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'})">Explore Rooms</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">StayLux</div>
+        <p class="footer-desc">Crafting extraordinary experiences through impeccable design, unrivaled service, and unforgettable stays since 2012.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Rooms</h4>
+        <ul>
+          <li><a href="#">Standard Rooms</a></li>
+          <li><a href="#">Deluxe Rooms</a></li>
+          <li><a href="#">Executive Suites</a></li>
+          <li><a href="#">Penthouse</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hotel</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Dining</a></li>
+          <li><a href="#">Spa &amp; Wellness</a></li>
+          <li><a href="#">Events</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 StayLux. All rights reserved.</p>
+      <p>Made with ✦ for extraordinary guests</p>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h3>Book Your <em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);" id="modalRoomName">Suite</em></h3>
+      <p class="modal-sub">Fill in your details and we'll confirm your reservation within minutes.</p>
+      <div class="modal-field"><label>Full Name</label><input type="text" id="mName" placeholder="Jane Doe" /></div>
+      <div class="modal-field"><label>Email Address</label><input type="email" id="mEmail" placeholder="jane@example.com" /></div>
+      <div class="modal-field"><label>Phone Number</label><input type="tel" id="mPhone" placeholder="+1 555 000 0000" /></div>
+      <div class="modal-dates">
+        <div class="modal-field"><label>Check-In</label><input type="date" id="mCheckin" /></div>
+        <div class="modal-field"><label>Check-Out</label><input type="date" id="mCheckout" /></div>
+      </div>
+      <button class="modal-confirm" onclick="confirmBooking()">Confirm Reservation ✦</button>
+    </div>
+  </div>
+
+  <script>
+    // Set default dates
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const fmt = d => d.toISOString().split('T')[0];
+
+    document.getElementById('checkin').value = fmt(today);
+    document.getElementById('checkout').value = fmt(tomorrow);
+    document.getElementById('mCheckin').value = fmt(today);
+    document.getElementById('mCheckout').value = fmt(tomorrow);
+
+    function openModal(roomName) {
+      document.getElementById('modalRoomName').textContent = roomName || 'Room';
+      document.getElementById('modalOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    function confirmBooking() {
+      const name = document.getElementById('mName').value.trim();
+      const email = document.getElementById('mEmail').value.trim();
+      const ci = document.getElementById('mCheckin').value;
+      const co = document.getElementById('mCheckout').value;
+      if (!name || !email) {
+        alert('Please fill in your name and email to proceed.');
+        return;
+      }
+      if (ci && co && ci >= co) {
+        alert('Check-out must be after check-in.');
+        return;
+      }
+      closeModal();
+      setTimeout(() => {
+        alert('🎉 Booking confirmed for ' + name + '!\nA confirmation will be sent to ' + email + '.\n\nThank you for choosing StayLux!');
+      }, 300);
+    }
+
+    function handleSearch() {
+      const ci = document.getElementById('checkin').value;
+      const co = document.getElementById('checkout').value;
+      if (!ci || !co) { alert('Please select check-in and check-out dates.'); return; }
+      if (ci >= co) { alert('Check-out must be after check-in.'); return; }
+      document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Nav shrink on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 60) {
+        nav.style.padding = '12px 60px';
+      } else {
+        nav.style.padding = '20px 60px';
+      }
+    });
+  </script>
+</body>
+</html>
